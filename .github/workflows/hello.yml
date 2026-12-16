@@ -10,6 +10,5 @@ jobs:
         run: echo "Hello, this is ${{github.actor}}, using ${{runner.os}}"
         
       - name: Show commit
-        run: echo "This is commit {{github.sha}}, on ${{github.ref_name}} branch"
+        run: echo "This is commit ${{github.sha}}, on ${{github.ref_name}} branch"
      
-
