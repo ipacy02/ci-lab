@@ -11,14 +11,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Fetch your code into the runner
-      uses: actions/checkout@v4
-
+        
     - name: Setup node
       uses: actions/setup-node@v4
       with:
         node-versions: 22
-        
+
     - name: install dependencies
       run: npm ci
 
