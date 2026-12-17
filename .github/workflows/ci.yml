@@ -1,6 +1,6 @@
 name: Trigger push and pull
 
-on: 
+on:
   push:
     branches: [main]
   pull_request:
@@ -9,18 +9,14 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-    - name: Setup node
-      uses: actions/setup-node@v4
-      with:
-        node-versions: 22
+      - name: Install dependencies
+        run: npm ci
 
-    - name: install dependencies
-      run: npm ci
-
-    - name: Test the code
-      run: npm test
-
-    
+      - name: Test the code
+        run: npm test
